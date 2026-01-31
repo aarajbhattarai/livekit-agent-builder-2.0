@@ -1,6 +1,7 @@
 from jinja2 import Template
 import os
 from pathlib import Path
+from typing import Dict
 from models import Agent, LLMProvider, STTProvider, TTSProvider
 
 AGENT_TEMPLATE = '''
