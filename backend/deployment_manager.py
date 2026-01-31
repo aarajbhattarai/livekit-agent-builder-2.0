@@ -12,19 +12,36 @@ logger = logging.getLogger(__name__)
 class DeploymentManager:
     def __init__(self, db):
         self.db = db
-        self.docker_client = docker.from_env()
-        
-        # Try to load Kubernetes config
-        try:
-            config.load_incluster_config()
-            self.k8s_available = True
-        except:
+        self._docker_client = None
+        self._k8s_available = None
+    
+    @property
+    def docker_client(self):
+        """Lazy-load Docker client"""
+        if self._docker_client is None:
             try:
-                config.load_kube_config()
-                self.k8s_available = True
+                self._docker_client = docker.from_env()
+            except Exception as e:
+                logger.error(f"Failed to initialize Docker client: {str(e)}")
+                raise Exception("Docker is not available. Please ensure Docker is running.")
+        return self._docker_client
+    
+    @property
+    def k8s_available(self):
+        """Lazy-check Kubernetes availability"""
+        if self._k8s_available is None:
+            # Try to load Kubernetes config
+            try:
+                config.load_incluster_config()
+                self._k8s_available = True
             except:
-                self.k8s_available = False
-                logger.warning("Kubernetes not configured, only Docker deployment available")
+                try:
+                    config.load_kube_config()
+                    self._k8s_available = True
+                except:
+                    self._k8s_available = False
+                    logger.warning("Kubernetes not configured, only Docker deployment available")
+        return self._k8s_available
 
     async def log_deployment(self, agent_id: str, level: str, message: str):
         """Log deployment message to database"""
