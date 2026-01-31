@@ -1,0 +1,154 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Creative Designer",
+    "mission": "Build the 'Vercel for AI Agents' - a high-performance, developer-centric platform.",
+    "principles": [
+      "Fusion over Imitation: Mix Swiss Brutalism with SaaS Utility.",
+      "Emotion First: The UI should feel 'Immutable' and 'Deterministic'.",
+      "Content is King: Data and Logs are the heroes.",
+      "Zoom In: High density for complex configurations.",
+      "Negative Space: Breathing room in the dashboard overview."
+    ]
+  },
+  "typography": {
+    "primary_font": "Manrope",
+    "secondary_font": "Inter",
+    "mono_font": "JetBrains Mono",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "usage": {
+      "headings": "font-manrope font-bold tracking-tight",
+      "body": "font-inter text-sm leading-relaxed",
+      "code": "font-mono text-xs",
+      "labels": "font-manrope text-xs font-medium uppercase tracking-wider text-muted-foreground"
+    }
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": "#09090b",
+      "foreground": "#fafafa",
+      "card": "#121214",
+      "card_foreground": "#fafafa",
+      "popover": "#09090b",
+      "popover_foreground": "#fafafa",
+      "primary": "#fafafa",
+      "primary_foreground": "#18181b",
+      "secondary": "#27272a",
+      "secondary_foreground": "#fafafa",
+      "muted": "#27272a",
+      "muted_foreground": "#a1a1aa",
+      "accent": "#27272a",
+      "accent_foreground": "#fafafa",
+      "destructive": "#7f1d1d",
+      "destructive_foreground": "#fafafa",
+      "border": "#27272a",
+      "input": "#27272a",
+      "ring": "#d4d4d8"
+    },
+    "status": {
+      "running": "#10b981",
+      "building": "#f59e0b",
+      "deploying": "#3b82f6",
+      "failed": "#ef4444",
+      "stopped": "#71717a"
+    }
+  },
+  "layout": {
+    "spacing_scale": "px-4 py-4 md:px-8 md:py-8 lg:px-12 lg:py-12",
+    "container_width": "max-w-7xl mx-auto",
+    "grid_system": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+      "builder": "grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-4rem)]"
+    },
+    "border_radius": {
+      "default": "rounded-lg",
+      "card": "rounded-xl",
+      "button": "rounded-md"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all duration-300",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+      "ghost": "hover:bg-accent hover:text-accent-foreground",
+      "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive/90"
+    },
+    "cards": {
+      "default": "bg-card border border-border shadow-sm hover:border-zinc-700 transition-colors duration-200",
+      "glass": "bg-black/40 backdrop-blur-xl border border-white/10"
+    },
+    "inputs": {
+      "default": "bg-background border-input focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200"
+    },
+    "status_badges": {
+      "base": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border",
+      "running": "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
+      "building": "bg-amber-500/10 text-amber-500 border-amber-500/20",
+      "failed": "bg-red-500/10 text-red-500 border-red-500/20",
+      "stopped": "bg-zinc-500/10 text-zinc-500 border-zinc-500/20"
+    },
+    "logs_viewer": {
+      "container": "bg-[#0c0c0c] border border-border rounded-lg p-4 font-mono text-xs overflow-y-auto",
+      "text": "text-zinc-400",
+      "timestamp": "text-zinc-600 mr-2 select-none"
+    }
+  },
+  "assets": {
+    "logos": {
+      "openai": "https://logo.clearbit.com/openai.com",
+      "anthropic": "https://logo.clearbit.com/anthropic.com",
+      "google": "https://logo.clearbit.com/google.com",
+      "deepgram": "https://logo.clearbit.com/deepgram.com",
+      "elevenlabs": "https://logo.clearbit.com/elevenlabs.io",
+      "cartesia": "https://logo.clearbit.com/cartesia.ai",
+      "docker": "https://logo.clearbit.com/docker.com",
+      "kubernetes": "https://logo.clearbit.com/kubernetes.io"
+    },
+    "placeholders": {
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix",
+      "agent_icon": "https://api.dicebear.com/7.x/shapes/svg?seed="
+    }
+  },
+  "visual_enhancers": {
+    "gradients": {
+      "subtle_glow": "bg-gradient-to-b from-white/5 to-transparent",
+      "active_border": "bg-gradient-to-r from-transparent via-white/20 to-transparent"
+    },
+    "textures": {
+      "noise": "bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement the 'Vercel for AI Agents' aesthetic: Dark, clean, border-heavy, minimal shadows.",
+    "Use the 'Manrope' font for all headings to give it a technical but human feel.",
+    "The 'Agent Builder' page should feel like an IDE. Use a split-pane layout.",
+    "Use the 'Status Badges' styles for the agent lifecycle states (RUNNING, BUILDING, etc.).",
+    "For the 'Logs Viewer', ensure it looks like a terminal window.",
+    "Use the provided Clearbit URLs for provider logos. Do not use broken image links.",
+    "Ensure all interactive elements have 'data-testid' attributes.",
+    "Use 'sonner' for toast notifications.",
+    "Do not use 'Inter' for headings. Use 'Manrope'.",
+    "Maintain the 'Bento' grid layout for the dashboard."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'"
+  ]
+}
