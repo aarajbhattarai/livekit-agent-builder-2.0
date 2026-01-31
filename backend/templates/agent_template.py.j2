@@ -1,0 +1,53 @@
+import logging
+import asyncio
+import json
+from pathlib import Path
+from dotenv import load_dotenv
+from livekit.agents import JobContext, JobProcess, AgentServer, cli, Agent, AgentSession, inference, RunContext
+from livekit.plugins import silero
+
+load_dotenv()
+
+logger = logging.getLogger("{{ agent_config.name }}")
+logger.setLevel(logging.INFO)
+
+class CustomAgent(Agent):
+    def __init__(self, context=None, job_context=None) -> None:
+        self.context = context or {}
+        self.job_context = job_context
+
+        instructions = """{{ agent_config.llm.system_prompt }}"""
+
+        super().__init__(instructions=instructions)
+
+server = AgentServer()
+
+def prewarm(proc: JobProcess):
+    proc.userdata["vad"] = silero.VAD.load()
+
+server.setup_fnc = prewarm
+
+@server.rtc_session()
+async def entrypoint(ctx: JobContext):
+    ctx.log_context_fields = {"room": ctx.room.name}
+
+    metadata_json = ctx.job.metadata
+    logger.info(f"Received metadata: {metadata_json}")
+
+    metadata = json.loads(metadata_json) if metadata_json else {}
+    context = metadata
+
+    session = AgentSession(
+        stt={{ stt_config }},
+        llm={{ llm_config }},
+        tts={{ tts_config }},
+        vad=ctx.proc.userdata["vad"],
+        preemptive_generation=True,
+    )
+    agent = CustomAgent(context=context, job_context=ctx)
+
+    await session.start(agent=agent, room=ctx.room)
+    await ctx.connect()
+
+if __name__ == "__main__":
+    cli.run_app(server)
