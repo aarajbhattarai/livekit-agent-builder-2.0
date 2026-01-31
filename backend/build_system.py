@@ -10,8 +10,19 @@ logger = logging.getLogger(__name__)
 
 class BuildSystem:
     def __init__(self, db):
-        self.client = docker.from_env()
+        self._client = None
         self.db = db
+    
+    @property
+    def client(self):
+        """Lazy-load Docker client"""
+        if self._client is None:
+            try:
+                self._client = docker.from_env()
+            except Exception as e:
+                logger.error(f"Failed to initialize Docker client: {str(e)}")
+                raise Exception("Docker is not available. Please ensure Docker is running.")
+        return self._client
 
     async def log_build(self, agent_id: str, level: str, message: str):
         """Log build message to database"""
