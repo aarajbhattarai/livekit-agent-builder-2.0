@@ -2,6 +2,8 @@ from jinja2 import Environment, FileSystemLoader
 import os
 from pathlib import Path
 from typing import Dict
+from datetime import datetime
+import uuid
 from models import Agent, LLMProvider, STTProvider, TTSProvider
 
 class CodeGenerator:
@@ -13,6 +15,15 @@ class CodeGenerator:
             templates_dir = Path(__file__).parent / "templates"
         
         self.env = Environment(loader=FileSystemLoader(str(templates_dir)))
+
+    def _generate_agent_identifier(self, agent: Agent, company_name: str) -> str:
+        """Generate a unique agent identifier in the pattern: company-name-agent-name-timestamp-uid"""
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        uid = str(uuid.uuid4())[:8]
+        # Sanitize names: lowercase and replace spaces with hyphens
+        safe_company = company_name.lower().replace(" ", "-").replace("_", "-")
+        safe_agent = agent.config.name.lower().replace(" ", "-").replace("_", "-")
+        return f"{safe_company}-{safe_agent}-{timestamp}-{uid}"
 
     def _get_stt_config(self, agent: Agent) -> str:
         """Generate STT configuration based on provider"""
@@ -58,12 +69,15 @@ class CodeGenerator:
         
         return 'inference.TTS(model="openai/tts-1", voice="alloy")'
 
-    def generate_agent_code(self, agent: Agent) -> Dict[str, str]:
+    def generate_agent_code(self, agent: Agent, company_name: str = "default") -> Dict[str, str]:
         """Generate all necessary files for the agent"""
+        agent_identifier = self._generate_agent_identifier(agent, company_name)
+
         # Render agent.py from template
-        agent_template = self.env.get_template('agent_template.py.j2')
+        agent_template = self.env.get_template('src/agent_template.py.j2')
         agent_code = agent_template.render(
             agent_config=agent.config,
+            agent_identifier=agent_identifier,
             stt_config=self._get_stt_config(agent),
             llm_config=self._get_llm_config(agent),
             tts_config=self._get_tts_config(agent)
@@ -73,9 +87,13 @@ class CodeGenerator:
         dockerfile_template = self.env.get_template('Dockerfile.j2')
         dockerfile = dockerfile_template.render()
 
-        # Render requirements.txt from template
-        requirements_template = self.env.get_template('requirements.txt.j2')
+        # Render pyproject.toml from template
+        requirements_template = self.env.get_template('pyproject.toml.j2')
         requirements = requirements_template.render()
+
+        # Render uv.lock from template
+        lock_file_template = self.env.get_template('uv.lock.j2')
+        lock_file = lock_file_template.render()
 
         # Render .env from template
         env_template = self.env.get_template('env.j2')
@@ -87,9 +105,11 @@ class CodeGenerator:
         )
 
         return {
-            'agent.py': agent_code,
+            'src/agent.py': agent_code,
+            'src/__init__.py': '# Generated agent package\n',
             'Dockerfile': dockerfile,
-            'requirements.txt': requirements,
+            'pyproject.toml': requirements,
+            'uv.lock': lock_file,
             '.env': env_content
         }
 
@@ -100,6 +120,7 @@ class CodeGenerator:
 
         for filename, content in files.items():
             file_path = agent_dir / filename
+            file_path.parent.mkdir(parents=True, exist_ok=True)
             with open(file_path, 'w') as f:
                 f.write(content)
 
@@ -111,3 +132,4 @@ class CodeGenerator:
         if agent_dir.exists():
             import shutil
             shutil.rmtree(agent_dir)
+
